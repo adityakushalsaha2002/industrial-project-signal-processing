@@ -6,3 +6,5 @@ gui_cache
 gui_logs
 Marginum Measurement Data-20261108
 crash.log
+build
+dist

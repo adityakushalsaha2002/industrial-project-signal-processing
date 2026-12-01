@@ -42,6 +42,23 @@ the number of **resuctions** (e.g. `3 resuctions`, `resuc x2`) and, for comparis
 
 ## Using Lucent (the app)
 
+### As a Windows program (Lucent.exe)
+
+Build it once (needs the setup above):
+
+```bash
+pip install pyinstaller pillow
+python build_exe.py
+```
+
+This makes `dist/Lucent/Lucent.exe`. Keep the whole `dist/Lucent` folder together (the exe
+needs its `_internal` folder next to it); copy that folder anywhere, e.g.
+`%LOCALAPPDATA%\Programs\Lucent`, and make a shortcut to `Lucent.exe`. No Python is needed to
+run it. The exe writes its cache, logs and crash report to `%LOCALAPPDATA%\Lucent\` (see the
+table below).
+
+### From Python
+
 Start it from the repository folder:
 
 ```bash
