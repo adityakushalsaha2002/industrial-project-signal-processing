@@ -42,7 +42,13 @@ def sniff_csv(path):
 
 
 def load_adc_chunks(path, cfg):
-    """Yield the ADC column as int32 arrays, one chunk at a time."""
+    """Yield the ADC column as int32 arrays, one chunk at a time.
+
+    Rows whose ADC cell is empty (e.g. a recording cut off mid-line, ending
+    in '388,') are dropped instead of failing the whole file. The column is
+    parsed as float32 so empty cells become NaN (exact for ADC integers,
+    same 4 bytes per sample as int32), then cast back to int32.
+    """
     delim, header, ncols = sniff_csv(path)
     if header:
         cols = pd.read_csv(path, sep=delim, nrows=0).columns.tolist()
@@ -53,9 +59,15 @@ def load_adc_chunks(path, cfg):
     for chunk in pd.read_csv(path, sep=delim, usecols=[usecols],
                              header=0 if header else None,
                              chunksize=cfg['chunk_rows'],
-                             dtype=np.int32, engine='c'):
-        yield chunk.iloc[:, 0].to_numpy(dtype=np.int32)
+                             dtype=np.float32, engine='c'):
+        col = chunk.iloc[:, 0].to_numpy(dtype=np.float32)
         del chunk
+        bad = np.isnan(col)
+        if bad.any():
+            print(f"Skipped {int(bad.sum())} row(s) with an empty {usecols} value in {Path(path).name}")
+            col = col[~bad]
+        yield col.astype(np.int32)
+        del col
         gc.collect()
 
 
