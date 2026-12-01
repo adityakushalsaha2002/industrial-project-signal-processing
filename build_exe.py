@@ -4,7 +4,7 @@
     pip install -r requirements.txt pyinstaller pillow
     python build_exe.py
 
-Output: dist/Lucent/Lucent.exe (keep the whole dist/Lucent folder together).
+Output: Lucent.exe in this folder (one self-contained file; copy it anywhere).
 """
 import os
 import subprocess
@@ -40,16 +40,16 @@ def make_icon():
 def main():
     ico = make_icon()
     cmd = [sys.executable, "-m", "PyInstaller", str(HERE / "gui_app.py"),
-           "--noconfirm", "--clean", "--windowed", "--name", "Lucent",
+           "--noconfirm", "--clean", "--onefile", "--windowed", "--name", "Lucent",
            "--icon", str(ico), "--paths", str(HERE),
            "--collect-submodules", "modules",
            # the app does not plot with matplotlib; keep the build smaller
            "--exclude-module", "matplotlib", "--exclude-module", "tkinter",
            "--exclude-module", "modules.visualization",
-           "--distpath", str(HERE / "dist"), "--workpath", str(BUILD / "work"),
+           "--distpath", str(HERE), "--workpath", str(BUILD / "work"),
            "--specpath", str(BUILD)]
     subprocess.run(cmd, check=True, cwd=HERE)
-    print(f"\nBuilt {HERE / 'dist' / 'Lucent' / 'Lucent.exe'}")
+    print(f"\nBuilt {HERE / 'Lucent.exe'}")
 
 
 if __name__ == "__main__":

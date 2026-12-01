@@ -51,11 +51,11 @@ pip install pyinstaller pillow
 python build_exe.py
 ```
 
-This makes `dist/Lucent/Lucent.exe`. Keep the whole `dist/Lucent` folder together (the exe
-needs its `_internal` folder next to it); copy that folder anywhere, e.g.
-`%LOCALAPPDATA%\Programs\Lucent`, and make a shortcut to `Lucent.exe`. No Python is needed to
-run it. The exe writes its cache, logs and crash report to `%LOCALAPPDATA%\Lucent\` (see the
-table below).
+This makes a single `Lucent.exe` (about 100 MB) in the repository folder. Double-click it, or
+copy it anywhere and make a shortcut; no Python is needed to run it. It takes a few seconds to
+start because it unpacks itself each time. It is git-ignored (too large for GitHub), so rebuild
+it after pulling code changes. The exe writes its cache, logs and crash report to
+`%LOCALAPPDATA%\Lucent\` (see the table below).
 
 ### From Python
 
